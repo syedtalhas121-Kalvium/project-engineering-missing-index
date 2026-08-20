@@ -1,0 +1,13 @@
+                                                                           QUERY PLAN                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..82.34 rows=20 width=90) (actual time=0.050..0.175 rows=20 loops=1)
+   Buffers: shared hit=20 read=3
+   ->  Index Scan Backward using "Task_assignedUserId_createdAt_idx" on "Task"  (cost=0.42..205.22 rows=50 width=90) (actual time=0.049..0.172 rows=20 loops=1)
+         Index Cond: ("assignedUserId" = 1)
+         Buffers: shared hit=20 read=3
+ Planning:
+   Buffers: shared hit=151 read=2 dirtied=4
+ Planning Time: 0.538 ms
+ Execution Time: 0.199 ms
+(9 rows)
+

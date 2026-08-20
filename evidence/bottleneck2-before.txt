@@ -1,0 +1,16 @@
+                                                      QUERY PLAN                                                      
+----------------------------------------------------------------------------------------------------------------------
+ Gather  (cost=1000.00..11763.49 rows=24 width=90) (actual time=7.995..30.802 rows=27 loops=1)
+   Workers Planned: 2
+   Workers Launched: 2
+   Buffers: shared hit=7697
+   ->  Parallel Seq Scan on "Task"  (cost=0.00..10761.09 rows=10 width=90) (actual time=2.938..23.648 rows=9 loops=3)
+         Filter: (("projectId" = 1) AND (status = 'IN_PROGRESS'::text))
+         Rows Removed by Filter: 166658
+         Buffers: shared hit=7697
+ Planning:
+   Buffers: shared hit=92
+ Planning Time: 0.529 ms
+ Execution Time: 30.880 ms
+(12 rows)
+
