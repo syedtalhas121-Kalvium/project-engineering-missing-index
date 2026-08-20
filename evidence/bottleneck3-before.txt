@@ -1,0 +1,16 @@
+                                                  QUERY PLAN                                                   
+---------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1184.47..1185.13 rows=263 width=52) (actual time=5.473..5.475 rows=1 loops=1)
+   Sort Key: "createdAt"
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=519
+   ->  Seq Scan on "Comment"  (cost=0.00..1173.90 rows=263 width=52) (actual time=0.048..5.430 rows=1 loops=1)
+         Filter: ("taskId" = 100)
+         Rows Removed by Filter: 49999
+         Buffers: shared hit=516
+ Planning:
+   Buffers: shared hit=81
+ Planning Time: 0.367 ms
+ Execution Time: 5.518 ms
+(12 rows)
+

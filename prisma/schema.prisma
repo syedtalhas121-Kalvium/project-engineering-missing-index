@@ -45,8 +45,8 @@ model Task {
   assignedUser   User?     @relation("AssignedTasks", fields: [assignedUserId], references: [id])
   comments       Comment[]
 
-  // ❌ Missing: @@index([assignedUserId, createdAt])
-  // ❌ Missing: @@index([projectId, status])
+  @@index([assignedUserId, createdAt])
+  @@index([projectId, status])
 }
 
 model Comment {
@@ -58,7 +58,7 @@ model Comment {
   task      Task     @relation(fields: [taskId], references: [id])
   author    User     @relation(fields: [authorId], references: [id])
 
-  // ❌ Missing: @@index([taskId, createdAt])
+  @@index([taskId, createdAt])
 }
 
 model ProjectMember {
